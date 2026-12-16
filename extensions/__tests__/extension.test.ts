@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import extension from "../pi-roast.js";
 
 interface CapturedWidget {
-  render: () => unknown[];
+  render: (width: number) => unknown[];
   invalidate: () => void;
 }
 
@@ -39,7 +39,7 @@ function createFakePi() {
           widgets.set(key, widget);
           if (typeof widget === "function") {
             const factory = widget as (tui: unknown, theme: typeof fakeTheme) => CapturedWidget;
-            const out = factory(null, fakeTheme).render();
+            const out = factory(null, fakeTheme).render(80);
             if (Array.isArray(out)) renderedTexts.push(out[0] as string);
           }
         },

@@ -11,8 +11,7 @@ function createFakeTimerDeps(): TimerDeps & { pending: Array<{ fn: () => void; m
       return id;
     },
     clearTimeout(_id: ReturnType<typeof setTimeout>) {
-      // In a real implementation we'd remove from pending,
-      // but for simplicity we just track that it was called
+      // Does nothing, so pending also keeps timers that were cancelled.
     },
   };
   return deps;
@@ -31,38 +30,6 @@ describe("IdleScheduler", () => {
     expect(timerDeps.pending.length).toBe(1);
     expect(timerDeps.pending[0].ms).toBeGreaterThanOrEqual(1000);
     expect(timerDeps.pending[0].ms).toBeLessThanOrEqual(2000);
-  });
-
-  it("calling schedule again cancels the prior timer", () => {
-    const timerDeps = createFakeTimerDeps();
-    const scheduler = createIdleScheduler(
-      { idleMinMs: 1000, idleMaxMs: 2000 },
-      timerDeps,
-    );
-
-    scheduler.schedule(() => {});
-    scheduler.schedule(() => {});
-
-    // The first timer's clearTimeout should have been called,
-    // and we should have 2 pending (one is cancelled, one is active)
-    // In our fake, we don't remove from pending, so we track the calls
-    expect(timerDeps.pending.length).toBe(2);
-  });
-
-  it("pause clears any pending timer", () => {
-    const timerDeps = createFakeTimerDeps();
-    const scheduler = createIdleScheduler(
-      { idleMinMs: 1000, idleMaxMs: 2000 },
-      timerDeps,
-    );
-
-    scheduler.schedule(() => {});
-    scheduler.pause();
-
-    // After pause, scheduling again should work
-    const spy = vi.fn();
-    scheduler.schedule(spy);
-    expect(timerDeps.pending.length).toBe(2);
   });
 
   it("callback does NOT auto-reschedule", () => {

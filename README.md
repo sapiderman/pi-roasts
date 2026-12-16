@@ -12,7 +12,7 @@ Every time you run a command, edit a file, switch models, or just sitting there 
 - **Failure roasts** — when a tool fails, you get roasted harder (50% chance; `read` misses are exempt — too spammy)
 - **Shuffle bag** — Fisher-Yates shuffle with draw-without-replacement and cross-cycle repeat prevention
 - **Tool-triggered roasts** — `bash`, `write`, `edit` always roast; `read` roasts 30% of the time; unclassified tools roast 15% of the time
-- **Turn-aware idle timer** — pauses during active agent turns, resumes when idle; random insults every 45–120 seconds of inactivity
+- **Turn-aware idle timer** — pauses during active agent turns, resumes when idle; one random insult after 45–120 seconds of inactivity
 - **Widget display** — insults appear in the widget area above the editor
 - **`/roast` command** — toggle roasting on/off, state persisted within the session via `appendEntry`
 - **`/roast-me` command** — on-demand insult (works even when muted!)
@@ -21,19 +21,11 @@ Every time you run a command, edit a file, switch models, or just sitting there 
 
 ## Installation
 
-### Option 1: pi install
-
 ```bash
 pi install npm:pi-roasts
 ```
 
-pi will automatically download and install the extension to `~/.pi/agent/extensions/pi-roast.ts`.
-
-### Option 2: Manual install
-
-```bash
-npm install pi-roasts
-```
+pi installs the package under its own npm directory and registers it in `~/.pi/agent/settings.json`. Run `/reload` or start pi to load it.
 
 ## Commands
 
@@ -63,7 +55,7 @@ Valid theme color names: `text`, `accent`, `muted`, `dim`, `success`, `error`, `
 | **Other tools**               | 15% chance of a roast                                                |
 | **Tool failure**              | 50% chance of a failure-specific roast                               |
 | **Model switch**              | 100% chance of a model-switch roast                                  |
-| **Idle time**                 | Random roast every 45–120s of inactivity (paused during agent turns) |
+| **Idle time**                 | One roast after 45–120s of inactivity (paused during agent turns)    |
 | **`/roast`**                  | Toggle on/off; clears widget when off                                |
 | **`/roast-me`**               | Immediate roast, bypasses mute                                       |
 | **Session ends / switch**     | Timer cleanup, widget cleared                                        |
@@ -163,7 +155,7 @@ Edit `insults.json` or the modules in `extensions/`:
 - **Change read roast chance** — edit `readInsultChance` in the `createRoastEngine({ config: { ... } })` call in `extensions/pi-roast.ts` (default: `0.3`)
 - **Change failure roast chance** — edit `failureInsultChance` in the same config (default: `0.5`)
 - **Change unclassified tool roast chance** — edit `unclassifiedToolChance` in the same config (default: `0.15`)
-- **Add model-switch roasts** — add entries to the `modelRoasts` array in `extensions/pi-roast.ts` (wrapped into a `ShuffleBag`)
+- **Add model-switch roasts** — add entries to the `model` array in `insults.json`
 - **Change roast color** — use `/roast-color <name>` at runtime, or edit the `let color` default in `extensions/pi-roast.ts`
 
 ## Implementation Details
@@ -182,7 +174,7 @@ Edit `insults.json` or the modules in `extensions/`:
 ## Uninstall
 
 ```bash
-rm ~/.pi/agent/extensions/pi-roast.ts
+pi remove npm:pi-roasts
 ```
 
 Then `/reload` in pi or restart.

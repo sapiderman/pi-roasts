@@ -1,9 +1,10 @@
+import { truncateToWidth } from "@earendil-works/pi-tui";
+
 // ─── Widget ─────────────────────────────────────────────────────────────────────
 
 /**
- * Widget module — owns setWidget rendering and the current-insult state.
- * Hides the "🔥 " prefix, the setWidget closure shape, the WIDGET_KEY constant,
- * and the "no ctx → no-op" guard.
+ * Widget module — owns setWidget rendering.
+ * Hides the "🔥 " prefix, the setWidget closure shape, and the WIDGET_KEY constant.
  */
 
 export type ThemeFgColor =
@@ -29,8 +30,9 @@ const WIDGET_KEY = "pi-roast";
 export function createWidget(port: WidgetPort): Widget {
   function render(insult: string, color: ThemeFgColor): void {
     const text = "🔥 " + insult;
-    port.setWidget(WIDGET_KEY, (_tui: unknown, theme: { fg: (color: string, text: string) => unknown }) => ({
-      render: () => [theme.fg(color, text)],
+    port.setWidget(WIDGET_KEY, (_tui: unknown, theme: { fg: (color: string, text: string) => string }) => ({
+      // pi exits on any rendered line wider than the pane, so cut the roast to the width it hands us.
+      render: (width: number) => [truncateToWidth(theme.fg(color, text), width, theme.fg(color, "..."))],
       invalidate: () => {},
     }));
   }
