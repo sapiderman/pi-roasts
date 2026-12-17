@@ -48,7 +48,7 @@ If you add a new contextual category, also add a matching rule to the `MATCH_RUL
 
 ## Notes
 
-- Tests use vitest and cover the core modules: `ShuffleBag`, the context matcher, and the roast engine.
+- Tests use vitest and live in `extensions/__tests__/`, one file per module (`sanity.test.ts` covers `ShuffleBag`; `extension.test.ts` loads the real `pi-roast.ts` and drives its events and commands).
 - If you update contextual insults, double-check the matching rules in `extensions/context-matcher.ts` and consider adding a test to `extensions/__tests__/context-matcher.test.ts`.
 - Will add multi language support.
 

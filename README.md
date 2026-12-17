@@ -17,7 +17,7 @@ Every time you run a command, edit a file, switch models, or just sitting there 
 - **`/roast` command** — toggle roasting on/off, state persisted within the session via `appendEntry`
 - **`/roast-me` command** — on-demand insult (works even when muted!)
 - **`/roast-color` command** — change the roast text color to any theme color
-- **Minimal dependency design** — a small set of TypeScript modules plus `insults.json` in the `extensions/` directory; no runtime npm packages needed (`vitest` is dev-only, for the test suite)
+- **Minimal dependency design** — a small set of TypeScript modules plus `insults.json` in the `extensions/` directory; nothing to install (`@earendil-works/pi-tui` comes with pi, and `vitest` is dev-only, for the test suite)
 
 ## Installation
 

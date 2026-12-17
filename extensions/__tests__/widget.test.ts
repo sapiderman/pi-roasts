@@ -27,7 +27,11 @@ describe("Widget", () => {
     expect(rendered.render(80)).toEqual(["[accent]🔥 you're bad at this"]);
   });
 
-  it("cuts a long roast to the pane width, because pi exits on any wider line", () => {
+  // pi's theme.fg wraps text in ANSI codes, which the truncator handles on a separate path from plain text.
+  it.each([
+    { name: "plain", fg: (_color: string, text: string) => text },
+    { name: "ANSI-coloured", fg: (_color: string, text: string) => `\x1b[36m${text}\x1b[0m` },
+  ])("cuts a long $name roast to the pane width, because pi exits on any wider line", ({ fg }) => {
     const port = createFakePort();
     const widget = createWidget(port);
     widget.render(
@@ -36,8 +40,7 @@ describe("Widget", () => {
     );
 
     const factory = port.lastWidget as (tui: unknown, theme: { fg: (c: string, t: string) => string }) => { render: (width: number) => string[] };
-    const fakeTheme = { fg: (_c: string, t: string) => t };
-    const line = factory(null, fakeTheme).render(20)[0];
+    const line = factory(null, { fg }).render(20)[0];
 
     expect(visibleWidth(line)).toBeLessThanOrEqual(20);
     expect(line).toContain("🔥 You asked");
