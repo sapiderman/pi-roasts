@@ -12,15 +12,14 @@ Looking to contribute to `pi-roast`? Why?! haha. This project is intentionally s
 ## Getting started
 
 1. Fork the repository and clone it locally.
-2. Create a feature branch with a descriptive name, e.g. `add-npm-context-roasts`.
-3. Make your changes in `insults.json`, the relevant module(s) under `extensions/`, and/or documentation files.
-4. Verify your change manually by loading the extension in Pi:
+2. Run `npm ci` to install the dev dependencies.
+3. Create a feature branch with a descriptive name, e.g. `add-npm-context-roasts`.
+4. Make your changes in `insults.json`, the relevant module(s) under `extensions/`, and/or documentation files.
+5. Verify your change. Run `npm test` and `npm run typecheck`. CI runs both. To try the change live, load the extension in Pi:
 
 ```bash
-pi -e ./pi-roast.ts
+pi -e ./extensions/pi-roast.ts
 ```
-
-If you prefer the project-local install flow, copy the file into `.pi/extensions/` inside your project root.
 
 ## Adding or editing insults
 
@@ -49,8 +48,7 @@ If you add a new contextual category, also add a matching rule to the `MATCH_RUL
 
 ## Notes
 
-- Run tests with `npm test`. Tests use vitest and cover the core modules (ShuffleBag, context matcher, roast engine, etc.).
-- Run `npm run typecheck` to verify TypeScript types.
+- Tests use vitest and live in `extensions/__tests__/`, one file per module (`sanity.test.ts` covers `ShuffleBag`; `extension.test.ts` loads the real `pi-roast.ts` and drives its events and commands).
 - If you update contextual insults, double-check the matching rules in `extensions/context-matcher.ts` and consider adding a test to `extensions/__tests__/context-matcher.test.ts`.
 - Will add multi language support.
 
